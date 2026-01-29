@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CROWN-II | Restricted Access</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  background:
+    linear-gradient(rgba(5,10,25,0.85), rgba(5,10,25,0.95)),
+    url("https://images.unsplash.com/photo-1532012197267-da84d127e765");
+  background-size: cover;
+  background-position: center;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Moving energy grid */
+body::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0,255,255,0.04),
+    rgba(0,255,255,0.04) 1px,
+    transparent 1px,
+    transparent 60px
+  );
+  animation: scan 20s linear infinite;
+}
+
+@keyframes scan {
+  from { transform: translateY(0); }
+  to { transform: translateY(300px); }
+}
+
+/* Login core */
+.core {
+  position: relative;
+  width: 420px;
+  padding: 55px;
+  background: rgba(10,15,35,0.88);
+  border-radius: 18px;
+  border: 1px solid rgba(0,255,255,0.35);
+  box-shadow:
+    0 0 40px rgba(0,255,255,0.2),
+    inset 0 0 30px rgba(0,255,255,0.08);
+  animation: rise 1.3s ease;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Crown sigil */
+.sigil {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  border: 2px solid rgba(0,255,255,0.6);
+  box-shadow: 0 0 25px rgba(0,255,255,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 22px;
+  color: #00f7ff;
+  animation: pulse 2.5s infinite;
+}
+
+@keyframes pulse {
+  0%,100% { box-shadow: 0 0 25px rgba(0,255,255,0.4); }
+  50% { box-shadow: 0 0 45px rgba(0,255,255,0.9); }
+}
+
+h1 {
+  font-family: 'Orbitron', sans-serif;
+  text-align: center;
+  letter-spacing: 3px;
+  margin-bottom: 6px;
+  color: #00f7ff;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 13px;
+  color: #9fd;
+  margin-bottom: 35px;
+}
+
+/* Fields */
+.field {
+  margin-bottom: 24px;
+}
+
+.field label {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #7dd;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.field input {
+  width: 100%;
+  padding: 14px;
+  background: transparent;
+  border: 1px solid rgba(0,255,255,0.35);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+}
+
+.field input:focus {
+  outline: none;
+  box-shadow: 0 0 15px rgba(0,255,255,0.5);
+}
+
+/* Button */
+button {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(90deg, #00f7ff, #004cff);
+  border: none;
+  border-radius: 8px;
+  color: #000;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  box-shadow: 0 0 30px rgba(0,255,255,0.8);
+  transform: translateY(-2px);
+}
+
+.msg {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 13px;
+  min-height: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="core">
+  <div class="sigil">Ⅱ</div>
+  <h1>CROWN-II</h1>
+  <div class="subtitle">Anomaly Clearance Required</div>
+
+  <div class="field">
+    <label>IDENTITY</label>
+    <input type="text" id="u">
+  </div>
+
+  <div class="field">
+    <label>SECURITY CODE</label>
+    <input type="password" id="p">
+  </div>
+
+  <button onclick="login()">AUTHORIZE</button>
+  <div class="msg" id="m"></div>
+</div>
+
+<script>
+function login() {
+  const u = document.getElementById("u").value;
+  const p = document.getElementById("p").value;
+  const m = document.getElementById("m");
+
+  if (u === "BENJAMIN" && p === "8084") {
+    m.style.color = "#00ff9c";
+    m.textContent = "ACCESS GRANTED — WELCOME, SPECTRUM HOLDER";
+
+    // save access
+    sessionStorage.setItem("crownAccess", "true");
+
+    // delay then redirect
+    setTimeout(() => {
+      window.location.href = "home.html";
+    }, 1200);
+
+  } else {
+    m.style.color = "#ff4c4c";
+    m.textContent = "ACCESS DENIED — CLEARANCE INSUFFICIENT";
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CROWN-II | Archives</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  background:#02040a;
+  font-family:'Inter',sans-serif;
+  color:#fff;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+}
+
+/* CARD */
+.card{
+  position:relative;
+  height:100vh;
+  background-size:cover;
+  background-position:center;
+  cursor:pointer;
+}
+
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(rgba(2,4,10,.3),rgba(2,4,10,.85));
+}
+
+.card-content{
+  position:absolute;
+  bottom:10%;
+  left:8%;
+  right:8%;
+}
+
+.card h2{
+  font-family:'Orbitron',sans-serif;
+  font-size:28px;
+  letter-spacing:3px;
+  color:#00f7ff;
+  margin-bottom:14px;
+}
+
+.card p{
+  font-size:16px;
+  line-height:1.8;
+  color:#d6e0e0;
+  max-width:420px;
+}
+
+/* IMAGE SOURCES — REPLACE WITH YOUR 2D ART */
+.earth{
+  background-image:url("REPLACE_EARTH_INCIDENT_2D.png");
+}
+
+.arc{
+  background-image:url("REPLACE_CROWN_ARC_2D.png");
+}
+
+.sector{
+  background-image:url("REPLACE_SECTORS_2D.png");
+}
+
+.anomaly{
+  background-image:url("REPLACE_ANOMALY_2D.png");
+}
+
+/* MOBILE */
+@media(max-width:900px){
+  .card{
+    height:80vh;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="grid">
+
+  <!-- EARTH -->
+  <section class="card earth">
+    <div class="card-content">
+      <h2>EARTH : INCIDENT ZERO</h2>
+      <p>
+        Cities collapsed without war.
+        Systems failed without attack.
+        Earth was not destroyed —
+        it was acknowledged.
+      </p>
+    </div>
+  </section>
+
+  <!-- CROWN ARC -->
+  <section class="card arc">
+    <div class="card-content">
+      <h2>THE CROWN ARC</h2>
+      <p>
+        A vessel of judgment.
+        A symbol of authority.
+        Its shadow alone redefined the planet below.
+      </p>
+    </div>
+  </section>
+
+  <!-- SECTORS -->
+  <section class="card sector">
+    <div class="card-content">
+      <h2>THE SECTORS</h2>
+      <p>
+        Deployed to enforce order.
+        Fragmented by choice, betrayal,
+        and mercy mistaken for weakness.
+      </p>
+    </div>
+  </section>
+
+  <!-- ANOMALY -->
+  <section class="card anomaly">
+    <div class="card-content">
+      <h2>THE ANOMALY</h2>
+      <p>
+        No origin.
+        No classification.
+        No record.
+        The system reacts — yet remains silent.
+      </p>
+    </div>
+  </section>
+
+</div>
+
+</body>
+</html>
